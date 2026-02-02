@@ -26,10 +26,9 @@ public class SampleApplication {
                 System.out.println(Thread.currentThread().getId() + " got from cache");
                 return cache.get(key);
             }
-            if (!cache.containsKey(key)) {
-                data = Optional.of("fromDB");
-                cache.put(key, data.get());
-            }
+
+            data = Optional.of("fromDB");
+            cache.put(key, data.get());
             semaphores.remove(key);
         } catch (InterruptedException e) {
             e.printStackTrace();
